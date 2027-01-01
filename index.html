@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 Upskilling Checklist</title>
+  <meta name="description" content="Quarter-by-quarter offline study tracker for 2027 ESG report prep, ISSA 5000 QA, data engineering, and maritime decarbonization." />
+  <meta name="theme-color" content="#0F2933" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #F3F6F7;
+      --surface: #FFFFFF;
+      --surface-2: #EBF1F3;
+      --surface-elev: #FFFFFF;
+      --border: #D5E0E4;
+      --text: #0F2027;
+      --muted: #526A73;
+      --accent: #0D9488;
+      --accent-strong: #0F766E;
+      --accent-soft: #CCFBF1;
+      --accent-text: #0B4F4A;
+      --header-bg: #0F2933;
+      --header-text: #F4F9FA;
+      --header-muted: #A9C4CC;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --shadow: 0 1px 3px rgba(15, 32, 39, 0.08), 0 4px 14px rgba(15, 32, 39, 0.05);
+      --radius: 16px;
+      --nav-h: 68px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="dark"] {
+      --bg: #0B1920;
+      --surface: #12262F;
+      --surface-2: #19323D;
+      --surface-elev: #152D37;
+      --border: #24424F;
+      --text: #ECF4F6;
+      --muted: #93B0BA;
+      --accent: #2DD4BF;
+      --accent-strong: #14B8A6;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --accent-text: #5EEAD4;
+      --header-bg: #0A161C;
+      --header-text: #F1F7F9;
+      --header-muted: #8FAAB4;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100%;
+      overscroll-behavior-y: contain;
+    }
+    body {
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 18px);
+    }
+
+    /* Top App Bar */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg); color: var(--header-text);
+      padding: calc(var(--safe-top) + 14px) 16px 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+    }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 720px; margin: 0 auto;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+    }
+    .ring-wrap {
+      position: relative; width: 44px; height: 44px; flex: 0 0 44px;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); display: block; }
+    .ring-pct {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--header-text);
+    }
+    .title-block { min-width: 0; }
+    .title-block h1 {
+      margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .title-block .subtitle {
+      margin: 2px 0 0; font-size: 12px; color: var(--header-muted);
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: var(--header-text);
+      border-radius: 12px;
+      width: 40px; height: 40px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 17px; cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .checkpoint-banner {
+      max-width: 720px; margin: 10px auto 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px; color: #D5FAF4;
+    }
+    .checkpoint-banner strong { font-weight: 600; color: #FFFFFF; }
+
+    /* Install Banner */
+    .install-bar {
+      max-width: 720px; margin: 12px auto 0; padding: 0 14px;
+    }
+    .install-card {
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      color: var(--accent-text);
+      border-radius: 14px; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13px;
+    }
+    .btn-pill {
+      border: none; border-radius: 999px;
+      background: var(--accent-strong); color: #FFFFFF;
+      font-weight: 600; font-size: 12.5px;
+      padding: 9px 14px; cursor: pointer; white-space: nowrap;
+      min-height: 36px;
+    }
+    .btn-pill.secondary {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-pill.danger {
+      background: var(--danger); color: #FFFFFF;
+    }
+    .btn-pill:active { transform: scale(0.97); }
+
+    /* Main Container */
+    main {
+      max-width: 720px; margin: 0 auto;
+      padding: 12px 14px 12px;
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Filters / Search */
+    .search-box {
+      position: relative; margin-bottom: 10px;
+    }
+    .search-box input {
+      width: 100%; height: 46px;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface); color: var(--text);
+      padding: 0 40px 0 40px; font-size: 14.5px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-ico {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none; font-size: 15px;
+    }
+    .clear-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--muted);
+      width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer;
+      display: none;
+    }
+    .clear-btn.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .chip-strip {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; min-height: 36px;
+      padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft); color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .status-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 4px 0 12px;
+    }
+    .seg {
+      display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .seg button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .result-count { font-size: 12px; color: var(--muted); }
+
+    /* Category Card */
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .cat-head {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      padding: 13px 14px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      text-align: left; cursor: pointer;
+    }
+    .cat-title-wrap { flex: 1; min-width: 0; }
+    .cat-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent-text);
+      margin-bottom: 5px;
+    }
+    .cat-title { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+    .cat-bar {
+      height: 5px; background: var(--surface-2); border-radius: 999px;
+      overflow: hidden; margin-top: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%; background: var(--accent); border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .cat-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+      font-size: 12px; color: var(--muted); font-weight: 600; flex-shrink: 0;
+    }
+    .chev { font-size: 14px; transition: transform 0.2s ease; display: inline-block; }
+    .cat-card.collapsed .chev { transform: rotate(-90deg); }
+    .cat-body { border-top: 1px solid var(--border); }
+    .cat-card.collapsed .cat-body { display: none; }
+
+    /* Task Row */
+    .task-row {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 12px 11px 10px;
+      transition: background 0.15s;
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row.done { background: rgba(13, 148, 136, 0.045); }
+    .task-main {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .check-hit {
+      flex: 0 0 40px; width: 40px; height: 40px;
+      border: none; background: transparent; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; margin-top: -4px;
+    }
+    .check-box {
+      width: 24px; height: 24px; border-radius: 8px;
+      border: 2px solid var(--muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #FFFFFF; font-size: 15px; font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .task-row.done .check-box {
+      background: var(--accent-strong); border-color: var(--accent-strong);
+    }
+    .task-content {
+      flex: 1; min-width: 0; cursor: pointer; padding-top: 3px;
+    }
+    .task-label {
+      font-size: 14px; line-height: 1.38; font-weight: 500;
+      color: var(--text);
+    }
+    .task-row.done .task-label {
+      text-decoration: line-through; color: var(--muted);
+    }
+    .task-meta {
+      display: flex; align-items: center; gap: 8px; margin-top: 5px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .id-tag {
+      font-weight: 700; font-size: 11px; color: var(--muted);
+      background: var(--surface-2); padding: 1px 6px; border-radius: 5px;
+    }
+    .note-dot {
+      color: var(--accent-text); background: var(--accent-soft);
+      padding: 1px 6px; border-radius: 5px; font-weight: 600; font-size: 10.5px;
+    }
+    .detail-toggle {
+      border: none; background: var(--surface-2); color: var(--muted);
+      width: 34px; height: 34px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex: 0 0 34px; font-size: 13px;
+    }
+    .task-details {
+      display: none; margin: 9px 4px 2px 46px;
+      padding: 10px 11px; border-radius: 12px;
+      background: var(--surface-2); font-size: 12.8px; line-height: 1.45;
+    }
+    .task-row.open .task-details { display: block; }
+    .sublines { margin: 0 0 9px; padding-left: 16px; color: var(--text); }
+    .sublines li { margin-bottom: 4px; }
+    .note-label {
+      display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .note-input {
+      width: 100%; min-height: 62px; resize: vertical;
+      border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface); color: var(--text);
+      padding: 8px 9px; font-family: inherit; font-size: 13px;
+      outline: none;
+    }
+    .note-input:focus { border-color: var(--accent); }
+    .note-saved {
+      font-size: 11px; color: var(--accent-text); margin-top: 3px; min-height: 14px;
+    }
+
+    /* Skip / Reminder cards */
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h2 { margin: 0 0 8px; font-size: 15px; }
+    .info-card p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .info-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.48; }
+    .info-card li { margin-bottom: 5px; }
+    .amber-box {
+      background: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.42;
+      margin-bottom: 12px; color: var(--text);
+    }
+
+    /* Quarters overview */
+    .q-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 560px) { .q-grid { grid-template-columns: repeat(3, 1fr); } }
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 13px; cursor: pointer;
+      box-shadow: var(--shadow); text-align: left; color: var(--text);
+    }
+    .q-card:active { transform: scale(0.98); }
+    .q-name { font-size: 12px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; }
+    .q-big { font-size: 22px; font-weight: 800; margin: 4px 0 2px; }
+    .q-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+    .q-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+
+    /* Timer view */
+    .timer-display {
+      text-align: center; padding: 20px 12px;
+    }
+    .timer-clock {
+      font-size: 46px; font-weight: 800; letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums; margin: 6px 0 14px;
+    }
+    .btn-row {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    }
+    .log-bar-wrap {
+      margin-top: 10px;
+    }
+    .log-stat {
+      display: flex; justify-content: space-between; font-size: 13px; font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .session-list {
+      margin-top: 10px; max-height: 220px; overflow-y: auto;
+    }
+    .session-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .session-item:last-child { border-bottom: none; }
+
+    /* Settings rows */
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-title { font-size: 14px; font-weight: 600; }
+    .setting-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+    /* Empty state */
+    .empty {
+      text-align: center; padding: 34px 18px; color: var(--muted);
+      background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(var(--safe-bottom) + 6px);
+      display: flex; justify-content: space-around;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+    }
+    .nav-btn {
+      flex: 1; max-width: 140px; min-height: 50px;
+      border: none; background: transparent; color: var(--muted);
+      border-radius: 14px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11px; font-weight: 600;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--accent-text); }
+    .nav-btn.active .ico-pill {
+      background: var(--accent-soft); padding: 3px 16px; border-radius: 999px;
+    }
+    .ico-pill { padding: 3px 16px; border-radius: 999px; transition: background 0.15s; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+      transform: translateX(-50%) translateY(18px);
+      background: #0F2027; color: #FFFFFF;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80;
+      max-width: 90vw; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    [data-theme="dark"] .toast { background: #ECF4F6; color: #0B1920; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.52);
+      z-index: 90; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; width: 100%; max-width: 380px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.3);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 16px; }
+    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-row">
+      <div class="brand">
+        <div class="ring-wrap">
+          <svg width="44" height="44" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="4.2"/>
+            <circle id="ringArc" cx="22" cy="22" r="18" fill="none" stroke="#2DD4BF" stroke-width="4.2"
+                    stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+          </svg>
+          <div class="ring-pct" id="hdrPct">0%</div>
+        </div>
+        <div class="title-block">
+          <h1>2027 Upskilling</h1>
+          <div class="subtitle" id="hdrSub">0 / 46 complete · Offline ready</div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle dark or light theme">🌙</button>
+      </div>
+    </div>
+    <div class="checkpoint-banner" id="checkpointBanner">
+      <span id="cpText">Next watch date: <strong>Loading…</strong></span>
+      <span id="cpDays"></span>
+    </div>
+  </header>
+
+  <div class="install-bar" id="installBar" style="display:none;">
+    <div class="install-card">
+      <span>Install on your home screen for full-screen offline use.</span>
+      <button class="btn-pill" id="installBtn">Install App</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: CHECKLIST -->
+    <section class="view active" id="view-list" aria-label="Checklist">
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="searchInput" placeholder="Search standards, items, or notes…" autocomplete="off" />
+        <button class="clear-btn" id="clearSearchBtn" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="chip-strip" id="quarterChips">
+        <button class="chip active" data-q="All">All (46)</button>
+        <button class="chip" data-q="Q1">Q1</button>
+        <button class="chip" data-q="Q2">Q2</button>
+        <button class="chip" data-q="Q3">Q3</button>
+        <button class="chip" data-q="Q4">Q4</button>
+        <button class="chip" data-q="Opt">Optional</button>
+        <button class="chip" data-q="Watch">Watch</button>
+      </div>
+
+      <div class="status-row">
+        <div class="seg" role="tablist" aria-label="Completion filter">
+          <button class="active" data-s="all">All</button>
+          <button data-s="todo">Remaining</button>
+          <button data-s="done">Done</button>
+        </div>
+        <div class="result-count" id="resultCount">46 shown</div>
+      </div>
+
+      <div id="checklistContainer"></div>
+
+      <div class="info-card" style="margin-top:16px;">
+        <h2>Reminders: What to Skip in 2027</h2>
+        <ul>
+          <li><strong>Introductory ESG/CSRD/ISSB literacy courses</strong> — you already evaluate these disclosures professionally.</li>
+          <li><strong>Surface-level prompt-engineering phrasing courses</strong> — focus on specs and automated tests in Q3 instead.</li>
+          <li><strong>Memorizing unpassed draft legislation</strong> (e.g., superseded 2025 IMO carbon-price figures) as settled law.</li>
+          <li><strong>Studying all tracks in parallel</strong> — cap effort around 5–6 hrs/week and finish one quarter's artifacts before pulling in the next.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUARTERS DASHBOARD -->
+    <section class="view" id="view-quarters" aria-label="Quarters overview">
+      <div class="amber-box">
+        <strong>2027 Buffer Weeks:</strong> Build lighter weeks around your late-March Taipei trip, <strong>4 April 2027</strong> Ayala Philippine Marathon recovery, and <strong>10–23 October 2027</strong> China trip.
+      </div>
+      <div class="q-grid" id="quarterGrid"></div>
+      <div class="info-card">
+        <h2>Suggested 2027 Cadence</h2>
+        <ul>
+          <li><strong>Two 1.5-hour weeknight blocks</strong> + <strong>one 2–3 hour weekend block</strong> = <strong>5–6 hrs/week</strong>.</li>
+          <li>Tap any quarter card above to jump straight into that quarter's items.</li>
+          <li>Tap the ▾ button on any task to expand exact regulatory sub-details and write personal notes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STUDY TIMER & LOG -->
+    <section class="view" id="view-timer" aria-label="Weekly study log">
+      <div class="info-card timer-display">
+        <div class="cat-badge" style="margin-bottom:4px;">Focus Block Timer</div>
+        <div class="timer-clock" id="timerClock">00:00:00</div>
+        <div class="btn-row">
+          <button class="btn-pill" id="timerStartBtn">Start</button>
+          <button class="btn-pill secondary" id="timerSaveBtn" disabled>Save to Week</button>
+          <button class="btn-pill secondary" id="timerResetBtn">Reset</button>
+        </div>
+        <div style="margin-top:14px; font-size:12px; color:var(--muted);">Quick add completed block:</div>
+        <div class="btn-row" style="margin-top:7px;">
+          <button class="btn-pill secondary" data-addmin="15">+15m</button>
+          <button class="btn-pill secondary" data-addmin="30">+30m</button>
+          <button class="btn-pill secondary" data-addmin="60">+1 hr</button>
+          <button class="btn-pill secondary" data-addmin="90">+1.5 hr</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="log-stat">
+          <span id="weekLabel">This Week</span>
+          <span id="weekHoursText">0.0 / 6.0 hrs</span>
+        </div>
+        <div class="cat-bar" style="height:10px;">
+          <div class="cat-bar-fill" id="weekBarFill" style="width:0%;"></div>
+        </div>
+        <div class="session-list" id="sessionList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SETTINGS & BACKUP -->
+    <section class="view" id="view-settings" aria-label="Settings and backup">
+      <div class="info-card">
+        <h2>Data & Backups</h2>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Export Backup (.json)</div>
+            <div class="setting-desc">Saves all checkmarks, item notes, and weekly study logs locally on your phone.</div>
+          </div>
+          <button class="btn-pill" id="exportBtn">Export</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Import Backup (.json)</div>
+            <div class="setting-desc">Restore progress after switching phones or clearing browser cache.</div>
+          </div>
+          <button class="btn-pill secondary" id="importBtn">Import</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Copy Progress Summary</div>
+            <div class="setting-desc">Copy a plain-text summary (great for Bear Blog drafts or review notes).</div>
+          </div>
+          <button class="btn-pill secondary" id="copySummaryBtn">Copy</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>Android App & Storage</h2>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Install as Standalone App</div>
+            <div class="setting-desc" id="installStatusDesc">Open in Chrome or Samsung Internet over HTTPS, then use Add to Home screen.</div>
+          </div>
+          <button class="btn-pill secondary" id="settingsInstallBtn">Guide</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Persistent Storage</div>
+            <div class="setting-desc" id="storageStatusDesc">Checking browser storage status…</div>
+          </div>
+          <button class="btn-pill secondary" id="persistBtn">Request</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Offline Cache Status</div>
+            <div class="setting-desc" id="swStatusDesc">Checking service worker…</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Appearance</div>
+            <div class="setting-desc">Switch between light and dark theme.</div>
+          </div>
+          <button class="btn-pill secondary" id="themeBtn2">Toggle</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="setting-row" style="border-bottom:none; padding:2px 0;">
+          <div>
+            <div class="setting-title" style="color:var(--danger);">Reset All Progress</div>
+            <div class="setting-desc">Clears checkmarks, notes, and logged hours. Export a backup first!</div>
+          </div>
+          <button class="btn-pill danger" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-view="list">
+      <span class="ico-pill"><span class="ico">☑</span></span>
+      <span>Checklist</span>
+    </button>
+    <button class="nav-btn" data-view="quarters">
+      <span class="ico-pill"><span class="ico">📊</span></span>
+      <span>Quarters</span>
+    </button>
+    <button class="nav-btn" data-view="timer">
+      <span class="ico-pill"><span class="ico">⏱</span></span>
+      <span>Log</span>
+    </button>
+    <button class="nav-btn" data-view="settings">
+      <span class="ico-pill"><span class="ico">⚙</span></span>
+      <span>Backup</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Confirm</h3>
+      <p id="modalBody"></p>
+      <div class="modal-actions">
+        <button class="btn-pill secondary" id="modalCancel">Cancel</button>
+        <button class="btn-pill danger" id="modalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SEED = {"categories": ["Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD", "Q1 2027 · Practice: Preparer Workflows & Mock Report", "Q2 2027 · Core QA: ISSA 5000 & Internal Controls", "Q2 2027 · Practice: QA Subcontracting & Pro Bono Pilot", "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL", "Q3 2027 · Engineering Hygiene: Agentic Testing & Git", "Q4 2027 · Sector Depth: Maritime Decarbonization", "Q4 2027 / 2028 · Optional: AI Governance", "2027 Regulatory Watch Checkpoints"], "meta": {"Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD": {"quarter": "Q1", "tag": "Core #1", "short": "Q1 · Core Prep"}, "Q1 2027 · Practice: Preparer Workflows & Mock Report": {"quarter": "Q1", "tag": "Practice", "short": "Q1 · Mock Report"}, "Q2 2027 · Core QA: ISSA 5000 & Internal Controls": {"quarter": "Q2", "tag": "Core #2", "short": "Q2 · Core QA"}, "Q2 2027 · Practice: QA Subcontracting & Pro Bono Pilot": {"quarter": "Q2", "tag": "Practice", "short": "Q2 · Field Practice"}, "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL": {"quarter": "Q3", "tag": "High #3", "short": "Q3 · Data Eng."}, "Q3 2027 · Engineering Hygiene: Agentic Testing & Git": {"quarter": "Q3", "tag": "High #4", "short": "Q3 · Eng. Hygiene"}, "Q4 2027 · Sector Depth: Maritime Decarbonization": {"quarter": "Q4", "tag": "Sector #5", "short": "Q4 · Maritime"}, "Q4 2027 / 2028 · Optional: AI Governance": {"quarter": "Opt", "tag": "Optional", "short": "Opt · AI Gov"}, "2027 Regulatory Watch Checkpoints": {"quarter": "Watch", "tag": "Watchlist", "short": "Watch Checkpoints"}}, "items": [{"id": "1", "label": "Master PFRS S1 & S2 core pillars and financial linkages", "sublines": ["Governance, strategy & climate resilience, risk management, metrics & targets", "Connect disclosures to financial position, performance, and cash flows"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "2", "label": "Learn PH SEC MC No. 16-2025 phased tiers & Scope 3 start dates", "sublines": ["Repeals 2019 template: Tier 1 (over PHP 50B mkt cap) FY 2026, Tier 2 (PHP 3B–50B) FY 2027, Tier 3 (≤ PHP 3B listed, debt-only, non-listed over PHP 15B rev) FY 2028", "Scope 3 starts after 2-yr relief: FY 2028 (Tier 1), FY 2029 (Tier 2), FY 2030 (Tier 3)"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "3", "label": "Review PH SEC MC No. 16-2025 filing mechanics", "sublines": ["Board approval requirements, annual-report attachment, and interim/9-month filing rules"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "4", "label": "Map new EU CSRD scope under Omnibus I — Directive (EU) 2026/470", "sublines": ["Applies to firms with over 1,000 employees and over €450M annual net turnover", "Applies to FYs starting on or after 1 January 2027 (first reports in 2028)"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "5", "label": "Study revised ESRS structure, reduced datapoints & transitional reliefs", "sublines": ["Adopted 3 July 2026, in force 10 November 2026 (applies FY 2027+); cross-cutting ESRS 2 & topical filtering", "~60%–61% fewer mandatory datapoints (~71% fewer overall excluding voluntary items); document reliefs properly"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "6", "label": "Learn EFRAG Voluntary Standard (VS / VSME) modules", "sublines": ["Basic Module (B1–B11) and Comprehensive Module (C1–C9)", "For non-listed SMEs under 1,000 employees answering value-chain and bank requests"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "7", "label": "Practice Double Materiality Assessment (DMA) documentation", "sublines": ["Execute both financial and impact materiality under ESRS 2 IRO-1", "Write clear justifications for why non-material topics are omitted"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "8", "label": "Learn post-Omnibus I CSDDD due-diligence & transition-plan rules", "sublines": ["Scope: ≥ 5,000 employees & over €1.5B turnover (€1.5B EU turnover for non-EU firms); transposition 26 Jul 2028, application 26 Jul 2029", "Direct (Tier 1) partner focus (indirect if credible evidence); publish climate transition plan from FY 2030"], "category": "Q1 2027 · Core Prep: PFRS S1/S2, ESRS, VSME & CSDDD"}, {"id": "9", "label": "Run a gap assessment on one non-covered public company report", "sublines": ["Map published disclosures to PFRS S1/S2 or revised ESRS clauses", "Name the exact missing internal record needed (utility bills, fuel logs, HR rosters)"], "category": "Q1 2027 · Practice: Preparer Workflows & Mock Report"}, {"id": "10", "label": "Build a mock disclosure table plus methodology & assumption log", "sublines": ["Translate sample operational records into compliant disclosure tables", "Document organizational boundaries, exclusions, and estimation choices"], "category": "Q1 2027 · Practice: Preparer Workflows & Mock Report"}, {"id": "11", "label": "Draft a mock Double Materiality Matrix for the target company", "sublines": ["Score impact vs. financial materiality and record omission rationales"], "category": "Q1 2027 · Practice: Preparer Workflows & Mock Report"}, {"id": "12", "label": "Publish a sanitized methodology essay on Bear Blog", "sublines": ["Post anonymized execution lessons on ian-wabi-sabi.bearblog.dev (buffer around late-March Taipei trip)"], "category": "Q1 2027 · Practice: Preparer Workflows & Mock Report"}, {"id": "13", "label": "Study IAASB ISSA 5000 scope, effective date & legacy transitions", "sublines": ["Effective for periods starting ≥ 15 Dec 2026 (FY 2027 assured early 2028); framework- & profession-neutral", "Replaces ISAE 3410 (GHG) and narrows ISAE 3000 (Revised) to non-sustainability engagements"], "category": "Q2 2027 · Core QA: ISSA 5000 & Internal Controls"}, {"id": "14", "label": "Compare limited vs. reasonable assurance mandates (PH & EU)", "sublines": ["PH SEC MC 16-2025 mandates limited assurance on Scope 1 & 2 (FY 2028 Tier 1, FY 2029 Tier 2, FY 2030 Tier 3)", "EU CSRD permanently capped at limited assurance under Omnibus I"], "category": "Q2 2027 · Core QA: ISSA 5000 & Internal Controls"}, {"id": "15", "label": "Practice testing estimates, forward-looking data & Scope 3 lineage", "sublines": ["Distinguish physical activity records (kWh, MWh, L) from sector proxies"], "category": "Q2 2027 · Core QA: ISSA 5000 & Internal Controls"}, {"id": "16", "label": "Master source-to-disclosure tracing & evidence lineage", "sublines": ["Tie every KPI directly back to primary invoices, vouchers, or operational logs"], "category": "Q2 2027 · Core QA: ISSA 5000 & Internal Controls"}, {"id": "17", "label": "Build cross-statement consistency, unit & greenwashing checks", "sublines": ["Reconcile sustainability figures against financial statements and prior-year comparatives", "Check metric unit conversions, missing locations/baselines, and unsupported marketing claims"], "category": "Q2 2027 · Core QA: ISSA 5000 & Internal Controls"}, {"id": "18", "label": "Create reusable QA deliverable templates", "sublines": ["Assurance Readiness Memo, pre-submission review checklist, exception/issue log & remediation tracker"], "category": "Q2 2027 · Core QA: ISSA 5000 & Internal Controls"}, {"id": "19", "label": "Audit your Q1 mock report using your ISSA 5000 QA checklist", "sublines": ["Start after April 4 marathon recovery; log missing evidence, weak estimates & control fixes"], "category": "Q2 2027 · Practice: QA Subcontracting & Pro Bono Pilot"}, {"id": "20", "label": "Verify outside-business policy & lock down compliance walls", "sublines": ["Clear employment contract clauses; never touch rated issuers or proprietary ISS STOXX templates", "Keep work and personal laptops, files, and credentials strictly isolated"], "category": "Q2 2027 · Practice: QA Subcontracting & Pro Bono Pilot"}, {"id": "21", "label": "Prepare NDA-safe white-label QA scope & pitch PH boutiques", "sublines": ["Lead with pre-submission review & QA; respect NDA anonymization on white-label deliverables"], "category": "Q2 2027 · Practice: QA Subcontracting & Pro Bono Pilot"}, {"id": "22", "label": "Run one time-boxed pro bono baseline pilot (10–15 hrs capped)", "sublines": ["Written stop-date & deliverable cap for a local SME or nonprofit", "Turn messy electricity bills, fuel receipts & HR logs into an audit-ready Scope 1 & 2 workbook with proxy/gap notes"], "category": "Q2 2027 · Practice: QA Subcontracting & Pro Bono Pilot"}, {"id": "23", "label": "Learn SQL querying, joins & multi-entity ESG reconciliation", "sublines": ["Filter, join, and aggregate multi-year, multi-entity sustainability tables"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "24", "label": "Write SQL data integrity checks", "sublines": ["Detect duplicate rows, missing entities, and fiscal-year mismatches"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "25", "label": "Build Python cleaning, unit-conversion & null-handling scripts", "sublines": ["Parse CSV/Excel files, standardize metric units, flag outliers, separate 0 vs. N/A vs. missing"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "26", "label": "Write reproducible Python GHG calculation scripts", "sublines": ["Implement and separate activity-based vs. spend-based emission factors"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "27", "label": "Learn Power BI or Tableau fundamentals for ESG dashboards", "sublines": ["Turn cleaned sustainability datasets into auditable, decision-ready visuals"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "28", "label": "Practice EFRAG VS Digital Template (v2.0.1) & Inline XBRL Converter", "sublines": ["Excel v2.0.1 (published 1 Dec 2026): validation checks & fuel-to-MWh conversion", "Test the open-source Digital Template-to-Inline XBRL Converter on GitHub"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "29", "label": "Study ESRS XBRL tagging, GL lineage & tagging error audits", "sublines": ["General-ledger-to-XBRL lineage + India BRSR PDF/XBRL alignment (top 1,000 listed firms)", "Catch wrong fiscal year, flipped signs, and N/A coded as 0"], "category": "Q3 2027 · Data Engineering: SQL, Python, BI & XBRL"}, {"id": "30", "label": "Adopt specification-first design before prompting AI coders", "sublines": ["Write a half-page spec (inputs, outputs, edge cases, failure rules) before generating code"], "category": "Q3 2027 · Engineering Hygiene: Agentic Testing & Git"}, {"id": "31", "label": "Move personal scripts into Git / GitHub version control", "sublines": ["Clean commits, README docs, diffs, and public non-confidential portfolio repos"], "category": "Q3 2027 · Engineering Hygiene: Agentic Testing & Git"}, {"id": "32", "label": "Apply dependency pinning & basic security hygiene", "sublines": ["Pin library versions for reproducibility; never hardcode API keys or secrets", "Confirm complete isolation between work and personal machines"], "category": "Q3 2027 · Engineering Hygiene: Agentic Testing & Git"}, {"id": "33", "label": "Add 5–10+ automated tests with planted errors per tool", "sublines": ["Plant wrong sums, mismatched units, missing fields & outdated dates to measure failure rates"], "category": "Q3 2027 · Engineering Hygiene: Agentic Testing & Git"}, {"id": "34", "label": "Implement human-in-the-loop audit trails in validation tools", "sublines": ["Log what was automated, which source record verified each figure, and who signed off"], "category": "Q3 2027 · Engineering Hygiene: Agentic Testing & Git"}, {"id": "35", "label": "Master well-to-wake GHG fuel intensity math (gCO₂e/MJ)", "sublines": ["Life-cycle fuel intensity calculations, bunker/fuel certificates & noon-report completeness"], "category": "Q4 2027 · Sector Depth: Maritime Decarbonization"}, {"id": "36", "label": "Learn FuelEU Maritime compliance, pooling & charter clauses", "sublines": ["Reg (EU) 2023/1805 (in force 1 Jan 2025): ships ≥ 5,000 GT, −2% GHG intensity through 2029", "Pooling/surplus mechanics and BIMCO charter-party clauses for FuelEU & biofuels"], "category": "Q4 2027 · Sector Depth: Maritime Decarbonization"}, {"id": "37", "label": "Practice EU ETS Maritime & EU MRV Maritime allowance math", "sublines": ["100% of 2026 emissions due 30 September 2027, including CH₄ & N₂O for the first time"], "category": "Q4 2027 · Sector Depth: Maritime Decarbonization"}, {"id": "38", "label": "Master active IMO rules: CII, SEEMP Part III & IMO DCS", "sublines": ["CII requires 13.625% reduction below 2019 for 2027; enhanced IMO DCS fuel data (from 2026)"], "category": "Q4 2027 · Sector Depth: Maritime Decarbonization"}, {"id": "39", "label": "Review adopted IMO rules entering force in 2028–2029", "sublines": ["1 Jul 2028: NOx Technical Code (ammonia/hydrogen), MARPOL Annex I Reg 12B (oily bilge tanks), Annex VI P/V valves", "1 May 2029 (expected): revised Ballast Water Management Convention annex (D-2 standard)"], "category": "Q4 2027 · Sector Depth: Maritime Decarbonization"}, {"id": "40", "label": "Optional: Review EU AI Act & Digital Omnibus on AI (Reg EU 2026/1744)", "sublines": ["Only after Q1–Q2 are done: active provisions + Aug 2027 sandboxes, Dec 2027 Annex III, Aug 2028 Annex I"], "category": "Q4 2027 / 2028 · Optional: AI Governance"}, {"id": "41", "label": "Optional: Study ISO/IEC 42001 AI Management System structure", "sublines": ["Risk assessments, documentation requirements, and internal audit structure"], "category": "Q4 2027 / 2028 · Optional: AI Governance"}, {"id": "42", "label": "Optional: Evaluate IAPP AIGP (BoK v2.1) if pivoting to GRC", "sublines": ["USD 649 member / USD 799 non-member; ~30–50 study hrs (only pair with hands-on AI risk work)"], "category": "Q4 2027 / 2028 · Optional: AI Governance"}, {"id": "43", "label": "April 2027: Check IMO MEPC 86 Net-Zero Framework outcomes", "sublines": ["Do not assume MEPC 85 (Dec 2026) outline (proposed 2029 EIF / 2030 period) is binding law or fixed levy"], "category": "2027 Regulatory Watch Checkpoints"}, {"id": "44", "label": "2 August 2027: Note EU AI Act national sandbox rollouts", "sublines": ["Optional track checkpoint across EU Member States"], "category": "2027 Regulatory Watch Checkpoints"}, {"id": "45", "label": "30 September 2027: Track EU ETS Maritime 2026 surrender milestone", "sublines": ["First cycle covering 100% surrender including CH₄ & N₂O"], "category": "2027 Regulatory Watch Checkpoints"}, {"id": "46", "label": "October & December 2027: Check IMO MEPC 87 & EU AI Act Annex III", "sublines": ["MEPC 87 (Oct 2027, buffer around Oct 10–23 China trip) + Annex III high-risk AI rules (2 Dec 2027)"], "category": "2027 Regulatory Watch Checkpoints"}]};
+    const STORAGE_KEY = 'upskill_2027_state_v1';
+    const CHECKPOINTS = [
+      { date: '2027-04-04', label: 'Ayala Philippine Marathon (race week buffer)' },
+      { date: '2027-04-15', label: 'IMO MEPC 86 Net-Zero Framework (Apr 2027)' },
+      { date: '2027-08-02', label: 'EU AI Act national sandboxes' },
+      { date: '2027-09-30', label: 'EU ETS Maritime 2026 surrender (100%)' },
+      { date: '2027-10-10', label: 'China trip buffer & IMO MEPC 87 (Oct 2027)' },
+      { date: '2027-12-02', label: 'EU AI Act Annex III high-risk rules' }
+    ];
+    const QUARTER_NOTES = {
+      Q1: 'Late-Mar Taipei buffer',
+      Q2: 'Apr 4 marathon buffer',
+      Q3: 'SQL + Python + Git builds',
+      Q4: 'Oct 10–23 China buffer',
+      Opt: 'Only after Q1–Q2 done',
+      Watch: 'Check dates in Apr/Aug/Sep/Oct/Dec'
+    };
+
+    const defaultState = () => ({
+      checked: {},
+      notes: {},
+      collapsed: {},
+      sessions: [],
+      theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          checked: parsed.checked || {},
+          notes: parsed.notes || {},
+          collapsed: parsed.collapsed || {},
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          theme: parsed.theme === 'dark' || parsed.theme === 'light' ? parsed.theme : defaultState().theme
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeQuarter = 'All';
+    let activeStatus = 'all';
+    let searchQuery = '';
+    let deferredPrompt = null;
+    let timerInterval = null;
+    let timerRunning = false;
+    let timerStartMs = 0;
+    let timerElapsedSec = 0;
+    let modalCallback = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage full — export a backup in Backup tab.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0A161C' : '#0F2933');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function updateHeader() {
+      const total = SEED.items.length;
+      const done = SEED.items.filter(it => !!state.checked[it.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const circ = 2 * Math.PI * 18;
+      document.getElementById('ringArc').style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+      document.getElementById('hdrPct').textContent = pct + '%';
+      const onlineTag = navigator.onLine ? 'Saved locally' : 'Offline mode';
+      document.getElementById('hdrSub').textContent = `${done} / ${total} complete · ${onlineTag}`;
+
+      // Next checkpoint banner
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const next = CHECKPOINTS.find(c => new Date(c.date + 'T00:00:00') >= now);
+      const cpText = document.getElementById('cpText');
+      const cpDays = document.getElementById('cpDays');
+      if (next) {
+        const diffDays = Math.round((new Date(next.date + 'T00:00:00') - now) / 86400000);
+        cpText.innerHTML = `Next: <strong>${escapeHtml(next.label)}</strong>`;
+        cpDays.textContent = diffDays === 0 ? 'Today' : `${diffDays}d`;
+      } else {
+        cpText.innerHTML = '<strong>All 2027 checkpoints passed</strong>';
+        cpDays.textContent = '';
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const q = searchQuery.trim().toLowerCase();
+      let totalShown = 0;
+      let html = '';
+
+      SEED.categories.forEach(cat => {
+        const meta = SEED.meta[cat];
+        if (activeQuarter !== 'All' && meta.quarter !== activeQuarter) return;
+
+        const catAll = SEED.items.filter(it => it.category === cat);
+        const catDone = catAll.filter(it => !!state.checked[it.id]).length;
+        const catPct = catAll.length ? Math.round((catDone / catAll.length) * 100) : 0;
+
+        const filtered = catAll.filter(it => {
+          const isDone = !!state.checked[it.id];
+          if (activeStatus === 'todo' && isDone) return false;
+          if (activeStatus === 'done' && !isDone) return false;
+          if (!q) return true;
+          const hay = (it.label + ' ' + it.sublines.join(' ') + ' ' + (state.notes[it.id] || '') + ' ' + cat).toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) return;
+        totalShown += filtered.length;
+        const isCollapsed = !q && !!state.collapsed[cat];
+
+        html += `<div class="cat-card ${isCollapsed ? 'collapsed' : ''}" data-cat="${escapeHtml(cat)}">
+          <button class="cat-head" type="button" data-action="toggle-cat" data-cat="${escapeHtml(cat)}">
+            <div class="cat-title-wrap">
+              <span class="cat-badge">${escapeHtml(meta.tag)}</span>
+              <div class="cat-title">${escapeHtml(cat)}</div>
+              <div class="cat-bar"><div class="cat-bar-fill" style="width:${catPct}%"></div></div>
+            </div>
+            <div class="cat-right">
+              <span>${catDone}/${catAll.length}</span>
+              <span class="chev">▾</span>
+            </div>
+          </button>
+          <div class="cat-body">`;
+
+        filtered.forEach(it => {
+          const isDone = !!state.checked[it.id];
+          const noteVal = state.notes[it.id] || '';
+          const hasNote = noteVal.trim().length > 0;
+          html += `<div class="task-row ${isDone ? 'done' : ''}" id="row-${it.id}">
+            <div class="task-main">
+              <button class="check-hit" type="button" data-action="toggle-item" data-id="${it.id}" aria-label="Mark item ${it.id} complete">
+                <span class="check-box">${isDone ? '✓' : ''}</span>
+              </button>
+              <div class="task-content" data-action="toggle-detail" data-id="${it.id}">
+                <div class="task-label">${escapeHtml(it.label)}</div>
+                <div class="task-meta">
+                  <span class="id-tag">#${it.id}</span>
+                  ${hasNote ? '<span class="note-dot">Note</span>' : ''}
+                  <span>${it.sublines.length} detail${it.sublines.length > 1 ? 's' : ''}</span>
+                </div>
+              </div>
+              <button class="detail-toggle" type="button" data-action="toggle-detail" data-id="${it.id}" aria-label="Toggle details for item ${it.id}">▾</button>
+            </div>
+            <div class="task-details">
+              <ul class="sublines">
+                ${it.sublines.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+              </ul>
+              <label class="note-label" for="note-${it.id}">Personal notes</label>
+              <textarea class="note-input" id="note-${it.id}" data-id="${it.id}" placeholder="Add links, company name, or dates…">${escapeHtml(noteVal)}</textarea>
+              <div class="note-saved" id="saved-${it.id}"></div>
+            </div>
+          </div>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      if (!html) {
+        html = `<div class="empty">No items match this filter.<br><button class="btn-pill secondary" style="margin-top:10px;" type="button" id="resetFiltersBtn">Show all 46 items</button></div>`;
+      }
+      container.innerHTML = html;
+      document.getElementById('resultCount').textContent = `${totalShown} shown`;
+
+      const rf = document.getElementById('resetFiltersBtn');
+      if (rf) {
+        rf.addEventListener('click', () => {
+          activeQuarter = 'All'; activeStatus = 'all'; searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('clearSearchBtn').classList.remove('show');
+          syncFilterUI();
+          renderChecklist();
+        });
+      }
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll('#quarterChips .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.q === activeQuarter);
+      });
+      document.querySelectorAll('.seg button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.s === activeStatus);
+      });
+    }
+
+    function renderQuarters() {
+      const grid = document.getElementById('quarterGrid');
+      const keys = ['Q1', 'Q2', 'Q3', 'Q4', 'Opt', 'Watch'];
+      const labels = { Q1: 'Q1 2027', Q2: 'Q2 2027', Q3: 'Q3 2027', Q4: 'Q4 2027', Opt: 'Optional', Watch: 'Watchlist' };
+      grid.innerHTML = keys.map(k => {
+        const items = SEED.items.filter(it => SEED.meta[it.category].quarter === k);
+        const done = items.filter(it => !!state.checked[it.id]).length;
+        const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+        return `<button class="q-card" type="button" data-jump-q="${k}">
+          <div class="q-name">${labels[k]}</div>
+          <div class="q-big">${pct}%</div>
+          <div class="q-sub">${done} of ${items.length} done</div>
+          <div class="cat-bar"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
+          <div class="q-note">${escapeHtml(QUARTER_NOTES[k] || '')}</div>
+        </button>`;
+      }).join('');
+    }
+
+    // Week helper (Monday-Sunday)
+    function localDateKey(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function startOfWeekKey(date = new Date()) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const day = (d.getDay() + 6) % 7;
+      d.setDate(d.getDate() - day);
+      return localDateKey(d);
+    }
+
+    function formatClock(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function renderTimerLog() {
+      const wk = startOfWeekKey();
+      const wkSessions = state.sessions.filter(s => s.week === wk);
+      const totalMin = wkSessions.reduce((acc, s) => acc + s.minutes, 0);
+      const hrs = totalMin / 60;
+      const pct = Math.min(100, Math.round((hrs / 6) * 100));
+      document.getElementById('weekLabel').textContent = `Week of ${wk}`;
+      document.getElementById('weekHoursText').textContent = `${hrs.toFixed(1)} / 6.0 hrs`;
+      document.getElementById('weekBarFill').style.width = pct + '%';
+
+      const list = document.getElementById('sessionList');
+      if (wkSessions.length === 0) {
+        list.innerHTML = '<div style="font-size:12.5px; color:var(--muted); padding-top:8px;">No study blocks logged this week yet.</div>';
+        return;
+      }
+      list.innerHTML = wkSessions.slice().reverse().map((s) => `
+        <div class="session-item">
+          <span>${escapeHtml(s.label || 'Study block')} · <span style="color:var(--muted);">${escapeHtml(s.date)}</span></span>
+          <span style="display:flex; align-items:center; gap:8px;">
+            <strong>${s.minutes} min</strong>
+            <button type="button" class="clear-btn show" style="position:static; transform:none; width:26px; height:26px; font-size:13px;" data-del-session="${s.id}" aria-label="Remove entry">✕</button>
+          </span>
+        </div>`).join('');
+    }
+
+    function addStudyMinutes(mins, label = 'Study block') {
+      const d = new Date();
+      state.sessions.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        week: startOfWeekKey(d),
+        date: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+        minutes: mins,
+        label
+      });
+      saveState();
+      renderTimerLog();
+      showToast(`Logged +${mins} min`);
+    }
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      if (name === 'quarters') renderQuarters();
+      if (name === 'timer') renderTimerLog();
+      if (name === 'settings') refreshEnvStatus();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openModal(title, body, confirmLabel, onConfirm, danger = true) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      const btn = document.getElementById('modalConfirm');
+      btn.textContent = confirmLabel;
+      btn.className = danger ? 'btn-pill danger' : 'btn-pill';
+      modalCallback = onConfirm;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      modalCallback = null;
+    }
+
+    async function refreshEnvStatus() {
+      const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
+      const installDesc = document.getElementById('installStatusDesc');
+      if (standalone) {
+        installDesc.textContent = 'Running as an installed standalone app on this device.';
+      } else if (deferredPrompt) {
+        installDesc.textContent = 'Ready to install! Tap Install App in the top banner or below.';
+      } else {
+        installDesc.textContent = 'In Chrome tap ⋮ → Add to Home screen / Install. In Samsung Internet tap the + icon or menu → Add page to → Home screen.';
+      }
+
+      const storageDesc = document.getElementById('storageStatusDesc');
+      if (navigator.storage && navigator.storage.persisted) {
+        try {
+          const persisted = await navigator.storage.persisted();
+          storageDesc.textContent = persisted
+            ? 'Granted — Android protects saved checkmarks from automatic eviction.'
+            : 'Best-effort mode. Tap Request or export occasional JSON backups.';
+        } catch (e) {
+          storageDesc.textContent = 'Unavailable in this browser view.';
+        }
+      } else {
+        storageDesc.textContent = 'Using standard localStorage (export JSON backups occasionally).';
+      }
+
+      const swDesc = document.getElementById('swStatusDesc');
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        swDesc.textContent = reg ? 'Active — app files cached for offline use.' : 'Pending activation (refresh once after opening online).';
+      } else {
+        swDesc.textContent = 'Host on HTTPS (e.g., GitHub Pages) to enable full offline Service Worker caching.';
+      }
+    }
+
+    // Delegated Events
+    document.getElementById('checklistContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === 'toggle-cat') {
+        const cat = btn.dataset.cat;
+        state.collapsed[cat] = !state.collapsed[cat];
+        saveState();
+        btn.closest('.cat-card').classList.toggle('collapsed', !!state.collapsed[cat]);
+      } else if (action === 'toggle-item') {
+        const id = btn.dataset.id;
+        state.checked[id] = !state.checked[id];
+        if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+        saveState();
+        updateHeader();
+        renderChecklist();
+      } else if (action === 'toggle-detail') {
+        const id = btn.dataset.id;
+        const row = document.getElementById('row-' + id);
+        if (row) row.classList.toggle('open');
+      }
+    });
+
+    let noteTimers = {};
+    document.getElementById('checklistContainer').addEventListener('input', (e) => {
+      if (!e.target.classList.contains('note-input')) return;
+      const id = e.target.dataset.id;
+      const val = e.target.value;
+      clearTimeout(noteTimers[id]);
+      noteTimers[id] = setTimeout(() => {
+        if (val.trim()) state.notes[id] = val;
+        else delete state.notes[id];
+        saveState();
+        const savedEl = document.getElementById('saved-' + id);
+        if (savedEl) {
+          savedEl.textContent = 'Saved';
+          setTimeout(() => { if (savedEl.textContent === 'Saved') savedEl.textContent = ''; }, 1400);
+        }
+      }, 300);
+    });
+
+    document.getElementById('quarterChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      activeQuarter = chip.dataset.q;
+      syncFilterUI();
+      renderChecklist();
+    });
+
+    document.querySelector('.seg').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      activeStatus = b.dataset.s;
+      syncFilterUI();
+      renderChecklist();
+    });
+
+    const sInput = document.getElementById('searchInput');
+    const cBtn = document.getElementById('clearSearchBtn');
+    sInput.addEventListener('input', () => {
+      searchQuery = sInput.value;
+      cBtn.classList.toggle('show', searchQuery.length > 0);
+      renderChecklist();
+    });
+    cBtn.addEventListener('click', () => {
+      sInput.value = ''; searchQuery = '';
+      cBtn.classList.remove('show');
+      renderChecklist();
+    });
+
+    document.getElementById('quarterGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-jump-q]');
+      if (!card) return;
+      activeQuarter = card.dataset.jumpQ;
+      activeStatus = 'all';
+      syncFilterUI();
+      switchView('list');
+      renderChecklist();
+    });
+
+    document.querySelector('.bottom-nav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (!btn) return;
+      switchView(btn.dataset.view);
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('themeBtn2').addEventListener('click', toggleTheme);
+
+    // Timer
+    const startBtn = document.getElementById('timerStartBtn');
+    const saveTimerBtn = document.getElementById('timerSaveBtn');
+    const resetTimerBtn = document.getElementById('timerResetBtn');
+    const clockEl = document.getElementById('timerClock');
+
+    function updateClock() {
+      const cur = timerRunning ? timerElapsedSec + Math.floor((Date.now() - timerStartMs) / 1000) : timerElapsedSec;
+      clockEl.textContent = formatClock(cur);
+      saveTimerBtn.disabled = cur < 60;
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (!timerRunning) {
+        timerRunning = true;
+        timerStartMs = Date.now();
+        startBtn.textContent = 'Pause';
+        timerInterval = setInterval(updateClock, 500);
+      } else {
+        timerRunning = false;
+        timerElapsedSec += Math.floor((Date.now() - timerStartMs) / 1000);
+        clearInterval(timerInterval);
+        startBtn.textContent = 'Resume';
+        updateClock();
+      }
+    });
+
+    saveTimerBtn.addEventListener('click', () => {
+      const total = timerRunning ? timerElapsedSec + Math.floor((Date.now() - timerStartMs) / 1000) : timerElapsedSec;
+      const mins = Math.max(1, Math.round(total / 60));
+      timerRunning = false; clearInterval(timerInterval); timerElapsedSec = 0;
+      startBtn.textContent = 'Start'; updateClock();
+      addStudyMinutes(mins, 'Focus timer');
+    });
+
+    resetTimerBtn.addEventListener('click', () => {
+      timerRunning = false; clearInterval(timerInterval); timerElapsedSec = 0;
+      startBtn.textContent = 'Start'; updateClock();
+    });
+
+    document.querySelectorAll('[data-addmin]').forEach(btn => {
+      btn.addEventListener('click', () => addStudyMinutes(Number(btn.dataset.addmin), 'Quick block'));
+    });
+
+    document.getElementById('sessionList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-session]');
+      if (!del) return;
+      state.sessions = state.sessions.filter(s => s.id !== del.dataset.delSession);
+      saveState();
+      renderTimerLog();
+    });
+
+    // Export / Import / Summary / Reset
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), app: '2027-upskilling-pwa', state }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `2027-upskilling-backup-${localDateKey(new Date())}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('Backup JSON downloaded');
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importFile').click();
+    });
+
+    document.getElementById('importFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(String(reader.result));
+          const incoming = obj.state || obj;
+          if (typeof incoming !== 'object' || !incoming.checked) throw new Error('Invalid format');
+          state = {
+            checked: incoming.checked || {},
+            notes: incoming.notes || {},
+            collapsed: incoming.collapsed || {},
+            sessions: Array.isArray(incoming.sessions) ? incoming.sessions : [],
+            theme: incoming.theme === 'dark' || incoming.theme === 'light' ? incoming.theme : state.theme
+          };
+          saveState(); applyTheme(); updateHeader(); renderChecklist(); renderQuarters(); renderTimerLog();
+          showToast('Backup restored!');
+        } catch (_) {
+          showToast('Could not read backup file.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+      const done = SEED.items.filter(it => !!state.checked[it.id]).length;
+      const lines = [`2027 Upskilling Progress: ${done} / ${SEED.items.length} (${Math.round(done/SEED.items.length*100)}%)`];
+      SEED.categories.forEach(cat => {
+        const arr = SEED.items.filter(it => it.category === cat);
+        const cd = arr.filter(it => !!state.checked[it.id]).length;
+        lines.push(`- ${cat}: ${cd}/${arr.length}`);
+      });
+      const text = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Summary copied to clipboard');
+      } catch (_) {
+        showToast('Copy blocked — try Export JSON');
+      }
+    });
+
+    document.getElementById('persistBtn').addEventListener('click', async () => {
+      if (navigator.storage && navigator.storage.persist) {
+        const ok = await navigator.storage.persist();
+        showToast(ok ? 'Persistent storage granted!' : 'Still best-effort (keep JSON backups).');
+        refreshEnvStatus();
+      } else {
+        showToast('Not supported in this browser.');
+      }
+    });
+
+    document.getElementById('settingsInstallBtn').addEventListener('click', () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(() => { deferredPrompt = null; document.getElementById('installBar').style.display = 'none'; refreshEnvStatus(); });
+      } else {
+        openModal('Install on Android', 'After hosting these files over HTTPS (for example on GitHub Pages): in Chrome tap the three-dot menu (⋮) → Add to Home screen / Install app. In Samsung Internet tap the + icon in the address bar (or menu → Add page to → Home screen).', 'Got it', () => closeModal(), false);
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      openModal('Reset all progress?', 'This clears all 46 checkmarks, personal notes, and logged study hours on this device.', 'Reset', () => {
+        const theme = state.theme;
+        state = defaultState();
+        state.theme = theme;
+        saveState();
+        updateHeader(); renderChecklist(); renderQuarters(); renderTimerLog();
+        closeModal();
+        showToast('Progress cleared');
+      }, true);
+    });
+
+    document.getElementById('modalCancel').addEventListener('click', closeModal);
+    document.getElementById('modalConfirm').addEventListener('click', () => {
+      if (modalCallback) modalCallback();
+    });
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    // PWA Install Prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBar').style.display = 'block';
+    });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const res = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBar').style.display = 'none';
+      if (res.outcome === 'accepted') showToast('Installing app…');
+    });
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('installBar').style.display = 'none';
+      showToast('Installed on home screen!');
+    });
+
+    window.addEventListener('online', updateHeader);
+    window.addEventListener('offline', updateHeader);
+
+    // Service Worker registration
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Init
+    applyTheme();
+    updateHeader();
+    renderChecklist();
+    renderQuarters();
+    renderTimerLog();
+  </script>
+</body>
+</html>
